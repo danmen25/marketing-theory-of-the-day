@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing Theory of the Day</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0f;
+      --surface: #16161a;
+      --border: #2a2a30;
+      --accent: #7c6af7;
+      --accent-soft: rgba(124, 106, 247, 0.12);
+      --text-primary: #f0eff4;
+      --text-secondary: #8b8a97;
+      --text-muted: #55545f;
+      --tag-bg: #1e1e25;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+    }
+
+    .page-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 680px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0.8;
+    }
+
+    .theory-number {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .theory-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .category-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 0.25rem 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: var(--border);
+      margin: 2rem 0;
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .explanation {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--text-primary);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    .example-block {
+      background: var(--accent-soft);
+      border-left: 2px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 1rem 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .example-block p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .question-block {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      background: rgba(255,255,255,0.02);
+    }
+
+    .question-block p {
+      font-size: 1rem;
+      color: var(--text-primary);
+      line-height: 1.65;
+      font-style: italic;
+    }
+
+    .question-icon {
+      display: inline-block;
+      margin-right: 0.4em;
+      font-style: normal;
+    }
+
+    .research-block {
+      margin-top: 2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.9rem 1.1rem;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .research-label {
+      flex-shrink: 0;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding-top: 0.15rem;
+      white-space: nowrap;
+    }
+
+    .research-note {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .footer {
+      margin-top: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .theory-count {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .refresh-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(124, 106, 247, 0.25);
+      border-radius: 100px;
+      padding: 0.5rem 1.1rem;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.1s;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    .refresh-btn:hover {
+      background: rgba(124, 106, 247, 0.2);
+      border-color: rgba(124, 106, 247, 0.45);
+    }
+
+    .refresh-btn:active {
+      transform: scale(0.97);
+    }
+
+    .refresh-icon {
+      display: inline-block;
+      transition: transform 0.4s ease;
+    }
+
+    .refresh-btn:hover .refresh-icon {
+      transform: rotate(180deg);
+    }
+
+    @media (max-width: 500px) {
+      .card { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <p class="page-label">Marketing Theory of the Day</p>
+
+  <div class="card">
+    <div class="theory-number" id="theory-number"></div>
+    <h1 class="theory-name" id="theory-name"></h1>
+    <span class="category-tag" id="theory-category"></span>
+
+    <div class="section-label">What it means</div>
+    <p class="explanation" id="theory-explanation"></p>
+
+    <div class="section-label">Real-world example</div>
+    <div class="example-block">
+      <p id="theory-example"></p>
+    </div>
+
+    <div class="section-label">Your question for today</div>
+    <div class="question-block">
+      <p><span class="question-icon">→</span><span id="theory-question"></span></p>
+    </div>
+
+    <div class="research-block">
+      <span class="research-label">MR Relevance</span>
+      <span class="research-note" id="theory-research"></span>
+    </div>
+
+    <div class="footer">
+      <span class="theory-count" id="theory-count"></span>
+      <button class="refresh-btn" onclick="showNew()">
+        <span class="refresh-icon">↻</span> New theory
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const theories = [
+      {
+        name: "AIDA",
+        category: "Funnel Model",
+        explanation: "AIDA maps the customer journey through four stages: Attention, Interest, Desire, and Action. It suggests that before anyone buys, they must first notice you, become curious, want what you offer, and then be moved to act. Most weak marketing fails at the Interest or Desire stage — it grabs attention but doesn't build a compelling case.",
+        example: "Apple's product launch events are textbook AIDA: a dramatic reveal grabs Attention, feature deep-dives build Interest, lifestyle imagery creates Desire, and 'Available to order tonight' triggers Action.",
+        question: "Where in the AIDA funnel are you losing the most people right now — and what's one thing you could add to that stage?",
+        researchNote: "Use AIDA to audit your proposal decks — most research firms win on Attention (a sharp stat) but lose prospects at Desire because they never articulate what confident decision-making will feel like."
+      },
+      {
+        name: "Jobs to Be Done",
+        category: "Customer Psychology",
+        explanation: "People don't buy products — they 'hire' them to do a job in their life. The job is the progress the customer is trying to make in a specific circumstance. Understanding the functional, social, and emotional dimensions of that job reveals what you're truly competing against and what your product must deliver.",
+        example: "McDonald's discovered that milkshakes were largely bought by commuters needing something to make their drive less boring. The real competitor wasn't other milkshakes — it was bananas, bagels, and boredom.",
+        question: "What job is your customer actually hiring your product to do — and are you marketing to that job, or to your product's features?",
+        researchNote: "Clients don't hire research for data — they hire it to reduce the personal risk of a high-stakes decision; sell confidence, not methodology."
+      },
+      {
+        name: "Loss Aversion",
+        category: "Behavioral Economics",
+        explanation: "Losses feel roughly twice as painful as equivalent gains feel good. This means people are more motivated to avoid losing something they have than to acquire something new of the same value. Marketing that frames offers around what someone will lose if they don't act tends to outperform purely positive framing.",
+        example: "Booking.com shows 'Only 2 rooms left at this price' and 'You're missing out — 18 people viewed this today.' The fear of losing a deal drives more bookings than the promise of getting one.",
+        question: "How could you reframe one of your current offers around what the customer risks losing by not acting?",
+        researchNote: "Frame research proposals around the cost of a bad decision made without data, not the benefit of a good one made with it — 'a failed launch costs 10x this study' outperforms 'get better insights.'"
+      },
+      {
+        name: "Purple Cow",
+        category: "Differentiation",
+        explanation: "In a field of brown cows, a purple cow would be remarkable — worth noticing, worth talking about. Seth Godin's idea is that being safe is the riskiest marketing strategy because it produces nothing memorable. The only way to cut through is to build something so unusual that people feel compelled to tell others about it.",
+        example: "Patagonia ran a Black Friday ad saying 'Don't Buy This Jacket' — an anti-consumerist message so unexpected for a retailer that it went viral and deepened loyalty with their core audience.",
+        question: "What would have to be true about your product or marketing for someone to bring it up at dinner without being asked?",
+        researchNote: "Most research firms look identical on paper — a distinctive methodology name, a signature deliverable format, or an unexpected data source is the one thing that gets you mentioned in a procurement meeting you weren't in."
+      },
+      {
+        name: "Blue Ocean Strategy",
+        category: "Competitive Strategy",
+        explanation: "Red oceans are existing markets where competitors fight over the same customers, driving down margins. Blue oceans are uncontested market spaces created by redefining the boundaries of an industry. The strategy involves not beating competitors but making them irrelevant by delivering a leap in value to buyers while reducing costs.",
+        example: "Cirque du Soleil eliminated animals and star performers (high costs) and added theatrical storytelling and venue ambiance — creating a new market between circus and theatre that neither industry had occupied.",
+        question: "Which costly features does your industry take for granted that your customers actually don't value — and what could you add that no one else offers?",
+        researchNote: "The red ocean in research is competing on sample size and turnaround time; the blue ocean is combining research with strategic recommendations that tell clients not just what people think, but what to do about it."
+      },
+      {
+        name: "The Hook Model",
+        category: "Product & Retention",
+        explanation: "Nir Eyal's Hook Model describes how habit-forming products cycle through four phases: a Trigger (internal or external) prompts an Action, which delivers a Variable Reward, leading the user to invest something (time, data, content) that increases the likelihood of the next trigger. Products that run this loop reliably become habits.",
+        example: "Instagram uses notifications as external triggers, scrolling as a minimal action, an unpredictable feed of likes and new posts as variable reward, and follower counts and posted photos as user investment.",
+        question: "Can you identify all four phases of the Hook Model in your product — and which phase is weakest right now?",
+        researchNote: "Research subscriptions and trackers become sticky when clients build internal planning rituals around your data cadence — the investment phase is clients uploading their own segments, benchmarks, and custom cuts."
+      },
+      {
+        name: "The Innovator's Dilemma",
+        category: "Market Strategy",
+        explanation: "Clayton Christensen observed that successful companies often fail not because they make bad decisions, but because they make good decisions for the wrong era. They keep improving for existing customers while disruptive entrants serve overlooked segments with 'good enough' solutions — until the disruptors improve enough to take over the mainstream.",
+        example: "Blockbuster kept optimizing late fees and in-store experience for its existing customers. Netflix started with a niche (mail-order enthusiasts) and gradually improved until streaming made the video store irrelevant.",
+        question: "Is there a 'good enough' alternative emerging in a low-end segment of your market that you're currently ignoring?",
+        researchNote: "DIY survey platforms and AI-generated insight tools are the low-end disruptors eating into the traditional research market — the answer isn't better surveys, it's moving up the value chain to interpretation and strategy."
+      },
+      {
+        name: "Positioning",
+        category: "Brand Strategy",
+        explanation: "Al Ries and Jack Trout argued that marketing is a battle of perception fought in the mind of the prospect, not a battle of products. The goal isn't to create something new, but to own a position — a simple, distinct idea — in the customer's mind. You can't be positioned broadly; you must be the go-to for something specific.",
+        example: "Volvo owns 'safety.' FedEx owned 'overnight.' Domino's owned '30 minutes or free.' Each brand sacrificed breadth to win a specific mental real estate that competitors can't easily displace.",
+        question: "If your brand disappeared tomorrow, what specific idea or benefit would your best customers say they lost — and do they all say the same thing?",
+        researchNote: "Positioning as a full-service research firm is a losing battle against larger players — owning a vertical (e.g., financial services research) or a method (e.g., behavioural qual) is the only position worth defending."
+      },
+      {
+        name: "The Diffusion of Innovations",
+        category: "Growth & Adoption",
+        explanation: "Everett Rogers showed that new ideas spread through populations in a predictable S-curve, adopted in sequence by Innovators, Early Adopters, Early Majority, Late Majority, and Laggards. Each group has different motivations. Geoffrey Moore later identified 'the chasm' — a dangerous gap between Early Adopters (who love novelty) and the Early Majority (who want proven solutions).",
+        example: "Many tech startups get traction with enthusiasts but fail to cross the chasm because they keep marketing novelty instead of switching to risk-reduction messaging for mainstream buyers.",
+        question: "Where does your product sit on the adoption curve, and are you using the right messaging strategy for that segment's actual motivations?",
+        researchNote: "New research methodologies (AI-assisted analysis, passive behavioural data) face the chasm — early-adopter clients love novelty, but mainstream buyers need case studies showing proven ROI before they'll approve the budget."
+      },
+      {
+        name: "Anchoring",
+        category: "Behavioral Economics",
+        explanation: "The first number people see becomes an anchor that shapes all subsequent judgments of value. Even arbitrary numbers bias perception. In pricing and negotiation, the first figure stated sets the reference point from which everything else is adjusted — and adjustments are almost always insufficient, keeping final values close to the anchor.",
+        example: "SaaS products display a top-tier plan at $499/month before showing a $99/month plan. The anchor makes $99 feel reasonable and increases conversions compared to showing $99 first.",
+        question: "What's the first price or number a prospect sees in your funnel — and is it anchoring them toward the outcome you want?",
+        researchNote: "Always lead proposals with a comprehensive scope before presenting the recommended option — anchoring the client at a higher investment level makes your actual price feel like a considered, reasonable middle ground."
+      },
+      {
+        name: "Social Proof",
+        category: "Persuasion",
+        explanation: "When people are uncertain, they look to the behavior of others to determine the correct course of action. The more similar those others are to the observer, the more influential their behavior becomes. This is why peer reviews, case studies from similar companies, and 'most popular' labels can outperform product claims.",
+        example: "Airbnb shows review counts, ratings, and 'Superhost' badges. But the most effective element is showing reviews from guests in similar cities to the viewer — people who feel like 'people like me.'",
+        question: "Is your social proof coming from people who look and sound like your best prospect — or are you showing the wrong crowd's opinions?",
+        researchNote: "A case study from a recognised brand in the prospect's own sector is worth ten generic testimonials — research buyers are especially risk-averse and need to see that someone exactly like them trusted you first."
+      },
+      {
+        name: "Reciprocity",
+        category: "Persuasion",
+        explanation: "People feel a powerful obligation to return favors. When you give something of genuine value with no strings attached, recipients experience discomfort until they reciprocate. This is why high-quality free content, free tools, and genuine help create stronger sales relationships than cold outreach.",
+        example: "HubSpot gives away a free CRM, free blog tools, and an enormous library of templates — all genuinely useful. This creates a sense of debt that makes paid upgrades feel like a natural next step, not a sales pitch.",
+        question: "What could you give to your prospects that would be genuinely valuable to them — regardless of whether they ever buy?",
+        researchNote: "A free sector-specific insight report or a no-cost data cut shared with a prospect creates more pipeline than cold outreach — it demonstrates capability and triggers the obligation to reciprocate with a conversation."
+      },
+      {
+        name: "Scarcity",
+        category: "Behavioral Economics",
+        explanation: "People assign more value to things they perceive as rare or diminishing. Scarcity works not just through supply limits but through any signal that opportunity is narrowing — limited time, limited access, limited edition. The key is that scarcity must be real or credible; manufactured scarcity that gets exposed destroys trust.",
+        example: "Supreme built its entire brand on intentional scarcity — limited weekly drops that sell out in minutes. The scarcity isn't a tactic bolted onto the marketing; it's embedded in the business model itself.",
+        question: "Is there any genuine scarcity in your offer that you're failing to communicate clearly — or are you creating artificial scarcity that could backfire?",
+        researchNote: "Fieldwork windows, panel availability, and analyst bandwidth are genuinely scarce — communicating real timing constraints honestly accelerates client decisions without resorting to manufactured urgency."
+      },
+      {
+        name: "The Mere Exposure Effect",
+        category: "Brand Psychology",
+        explanation: "Repeated exposure to a stimulus increases preference for it, even without conscious awareness of the repetitions. Familiarity is mistaken for liking. This is why consistent brand presence across channels — even in non-intrusive, ambient ways — builds trust and preference over time, independent of any direct persuasion.",
+        example: "Coca-Cola's marketing in markets where it's already dominant has little to do with persuasion — it's about maintaining omnipresence so that the brand stays top-of-mind through sheer familiarity at the point of purchase.",
+        question: "How consistently visible is your brand in the spaces where your customers spend time — and are you showing up often enough to build familiarity before they need you?",
+        researchNote: "Research buyers commission infrequently and often from whoever comes to mind first — consistent thought leadership content (reports, LinkedIn, webinars) builds the familiarity that wins the shortlist before the brief is even issued."
+      },
+      {
+        name: "The Peak-End Rule",
+        category: "Customer Experience",
+        explanation: "Daniel Kahneman found that people judge an experience almost entirely by how they felt at its most intense moment and at its end — not by the average of the overall experience. This means a painful experience with a strong positive ending can be remembered more fondly than a smoother experience with a weak conclusion.",
+        example: "Disney designs park exits with gift shops and character farewells because they understand that the final impression determines how guests remember the entire day — and whether they return.",
+        question: "What is the emotional peak and the final moment of your customer experience — and are you deliberately designing both?",
+        researchNote: "The debrief presentation is the peak moment of a research engagement — a flat, data-heavy readout is remembered poorly regardless of how strong the fieldwork was; invest disproportionately in that final session."
+      },
+      {
+        name: "Prospect Theory",
+        category: "Behavioral Economics",
+        explanation: "Kahneman and Tversky showed that people evaluate outcomes relative to a reference point, not in absolute terms. Gains and losses feel asymmetric (losses hurt more), and sensitivity to change diminishes as amounts grow. This means how you frame an outcome — relative to what reference point — determines how it's experienced emotionally.",
+        example: "A gym membership framed as '$1.30 a day' feels trivial compared to '$480/year' even though the cost is identical. The reference point (daily coffee money vs. a lump sum) changes the emotional weight entirely.",
+        question: "What reference point are your customers using to evaluate your price — and could you reframe it relative to a different, more favorable reference point?",
+        researchNote: "Frame research fees relative to the total budget of the decision they inform — 'this study is 1.5% of your media spend' reframes cost entirely compared to presenting the same number as a standalone invoice."
+      },
+      {
+        name: "The Long Tail",
+        category: "Market Strategy",
+        explanation: "Chris Anderson observed that digital distribution allows businesses to profitably serve many niche segments that physical retail ignores. The aggregate demand of many small niches can exceed the demand for mainstream hits. Niche audiences are often more engaged, loyal, and willing to pay premium prices than mass markets.",
+        example: "Netflix's recommendation engine surfaces obscure titles to the small audiences who would love them. A significant share of their streams come from content that no physical video store would have stocked.",
+        question: "Is there a niche segment within your market that is underserved and would respond more strongly to your offer than your current mainstream target?",
+        researchNote: "Niche sector specialisation (e.g., B2B fintech, healthcare CX, sustainability attitudes) commands premium rates and generates stronger referrals than competing as a generalist research supplier."
+      },
+      {
+        name: "Crossing the Chasm",
+        category: "Growth & Adoption",
+        explanation: "Geoffrey Moore's framework identifies a dangerous gap between technology enthusiasts (Early Adopters) and pragmatic mainstream buyers (Early Majority). Early Adopters want to explore new things; Early Majority want to reduce risk. To cross, you must pick a single beachhead niche, dominate it completely, and use that credibility to expand.",
+        example: "Salesforce initially targeted a single beachhead: small sales teams who were frustrated by expensive, complex CRM installations. After dominating that niche, they expanded upmarket with a proven track record.",
+        question: "Have you chosen a single, specific beachhead segment where you can claim to be the definitive solution — rather than a decent option for everyone?",
+        researchNote: "Research platforms selling novel methodologies must pick one beachhead client type (e.g., innovation teams at FMCG brands) and build undeniable proof there before attempting to cross into risk-averse corporate procurement."
+      },
+      {
+        name: "Price Sensitivity & Elasticity",
+        category: "Pricing",
+        explanation: "Price elasticity measures how much demand changes when price changes. Products with inelastic demand (necessities, strong brands, switching costs) can raise prices without losing many customers. Understanding where you sit on the elasticity curve tells you whether competing on price is wise — or whether you're leaving money on the table by not raising prices.",
+        example: "Luxury brands like Hermès deliberately restrict supply and raise prices to signal exclusivity. Their customers are not just unaffected by higher prices — they value the product more because of them.",
+        question: "Do you actually know how price-sensitive your best customers are — and when did you last test whether raising prices changed demand?",
+        researchNote: "Research buyers close to a major product launch or strategic decision are highly price-inelastic — timing proposals to moments of high-stakes decision-making significantly increases your pricing power."
+      },
+      {
+        name: "Category Creation",
+        category: "Brand Strategy",
+        explanation: "Rather than competing in an existing category, some companies win by defining an entirely new one — and then positioning themselves as the obvious leader of that category. When you name and frame a new problem, you get to define what the ideal solution looks like, and competitors are automatically cast as followers.",
+        example: "Salesforce didn't market itself as a CRM — it marketed a new category: 'No Software.' This framing made every on-premise competitor look like the old way of doing things, regardless of their actual capability.",
+        question: "Could you define a new category that makes your approach the obvious standard — rather than competing feature-for-feature in an existing one?",
+        researchNote: "Research firms that coin a proprietary framework or metric (and name it) own a category by default — if you've invented a distinctive way to measure something, naming and publishing it is more valuable than any sales pitch."
+      },
+      {
+        name: "Network Effects",
+        category: "Growth & Retention",
+        explanation: "A product with network effects becomes more valuable as more people use it. This creates a compounding advantage that's nearly impossible for competitors to replicate once it kicks in, because switching away means losing access to the network. The challenge is getting through the 'cold start problem' — a network with no one in it has zero value.",
+        example: "LinkedIn is barely useful for a new user with no connections, but becomes increasingly indispensable as their professional network grows — making it very hard for a rival to attract existing LinkedIn users away.",
+        question: "Does your product become more valuable as more customers use it — and if so, are you designing your onboarding to get users to the network threshold quickly?",
+        researchNote: "Benchmarking and normative databases gain network effects as more clients contribute data — a shared benchmark panel that grows richer with each client becomes a competitive moat no single-project competitor can replicate."
+      },
+      {
+        name: "The Fogg Behavior Model",
+        category: "Persuasion",
+        explanation: "BJ Fogg's model states that behavior happens when three things converge at the same moment: Motivation, Ability, and a Prompt. If behavior isn't happening, one of these three is missing. Instead of trying to push motivation harder, it's often easier to reduce the effort required (increase Ability) or improve the timing and relevance of your Prompt.",
+        example: "Charities discovered that people intending to donate often don't because the donation process is too complex. Reducing the form to one click and pre-filling amounts dramatically increased conversions without changing motivation.",
+        question: "For the one key action you most want your customers to take — what is the smallest possible version of that action, and is your prompt arriving at the right moment?",
+        researchNote: "Procurement friction kills research sales — simplifying the scoping process, offering a pre-built proposal template, or providing a one-page business case clients can forward internally removes the ability barrier that stalls motivated buyers."
+      },
+      {
+        name: "The Halo Effect",
+        category: "Brand Psychology",
+        explanation: "One positive quality in a person or product creates a favorable impression that spills over onto unrelated attributes. In marketing, a brand associated with excellence in one area gets credited for quality in others — even where there's no objective evidence. This is why luxury brands extend into categories far from their origin.",
+        example: "Apple's reputation for beautiful design made customers trust that its operating system, customer service, and peripherals would also be exceptional — creating permission to expand into music, payments, and health without starting credibility from scratch.",
+        question: "What is the one quality your brand is most credibly known for — and are you leveraging that halo to build trust in areas where you're newer or less proven?",
+        researchNote: "One landmark study for a prestigious client creates a halo that makes every subsequent proposal easier — actively publicise your highest-profile work, because buyers assume quality is consistent across everything you do."
+      },
+      {
+        name: "The 1000 True Fans",
+        category: "Audience Building",
+        explanation: "Kevin Kelly argued that a creator needs only 1,000 true fans who will buy everything they produce to sustain a livelihood. The same logic applies to brands: a small, deeply loyal base is more valuable and durable than a large, indifferent audience. Depth of relationship scales better than breadth in the long run.",
+        example: "Patagonia has customers who evangelize the brand on social media, buy every new product, and defend it in arguments — not because of ads, but because the brand's values map precisely to their own identity.",
+        question: "Who are your 100 most devoted customers — and do you have a relationship with them that goes beyond transactions?",
+        researchNote: "A roster of 20–30 clients who commission annually, refer inbound work, and advocate internally for your budget is a more resilient business than chasing volume — identify them and invest disproportionately in those relationships."
+      },
+      {
+        name: "Signaling Theory",
+        category: "Brand Psychology",
+        explanation: "In markets with information asymmetry, buyers can't easily verify quality claims, so they rely on costly signals — things that would only be worth doing if the underlying claim is true. High price, prestigious distribution, expensive advertising, and visible quality markers serve as credible signals precisely because a low-quality product couldn't sustain them.",
+        example: "A startup paying for a Super Bowl ad signals financial stability and ambition to potential enterprise buyers — even though the ad itself may never reach a single direct customer. The signal is the message.",
+        question: "What signals are you sending about your quality and credibility — and are they the kind of signals your target buyers actually find convincing?",
+        researchNote: "Research buyers can't assess methodological quality before buying, so they rely on signals — premium report design, named senior analysts, selective client lists, and industry award credentials all substitute for quality that can't yet be verified."
+      },
+      {
+        name: "Value-Based Pricing",
+        category: "Pricing",
+        explanation: "Instead of pricing from cost-plus or competitive benchmarking, value-based pricing sets prices based on the economic or emotional value the customer receives. This requires deeply understanding what the outcome of using your product is worth to the customer — and capturing a portion of that value rather than the minimum the market will bear.",
+        example: "Palantir charges government and enterprise clients tens of millions of dollars by anchoring price to the value of the decisions those clients make with Palantir's data — not to software development costs or competitor rates.",
+        question: "What measurable outcome does your best customer achieve because of your product — and what fraction of that value are you currently capturing in your price?",
+        researchNote: "Research is chronically underpriced because firms cost from inputs (hours, sample) rather than outputs — pricing against the value of the decision the research enables (a product launch, a market entry) unlocks significantly higher fees."
+      },
+      {
+        name: "Narrative Transportation",
+        category: "Content & Messaging",
+        explanation: "When people become absorbed in a story, they temporarily suspend critical thinking and take on the perspective, emotions, and conclusions of the narrative. This 'transportation' into the story makes story-based persuasion more effective than argument-based persuasion, particularly for changing attitudes and beliefs.",
+        example: "Dove's 'Real Beauty Sketches' campaign never mentioned soap or moisturizer. It told a story about women underestimating their own beauty, creating emotional transportation that shifted brand perception without a single product claim.",
+        question: "Is there a true story from a real customer that, if told compellingly, would change how a prospect thinks about your product — without you ever making a direct claim?",
+        researchNote: "Research debrief presentations win stakeholder buy-in when findings are structured as a story (context → conflict → insight → implication) rather than a data report — narrative gets acted on; charts get filed away."
+      },
+      {
+        name: "Contrast Principle",
+        category: "Behavioral Economics",
+        explanation: "People evaluate options not in isolation but in comparison to what they've seen immediately before. A mediocre option presented after a terrible one looks good; a good option presented after a great one looks worse. The sequence and context of choices fundamentally changes perceived value.",
+        example: "Real estate agents show overpriced, run-down properties first before showing the property they actually want to sell. The contrast makes the target property seem far more appealing than it would if seen first.",
+        question: "What are prospects comparing your offer to at the moment of decision — and could you control that comparison to make your value more obvious?",
+        researchNote: "When pitching, show what a decision made without research looks like (a failed launch, a misallocated budget) before presenting your solution — the contrast makes your proposal feel like obvious risk management, not a discretionary spend."
+      },
+      {
+        name: "Emotional Contagion",
+        category: "Content & Messaging",
+        explanation: "Emotions spread between people automatically and unconsciously. Content that generates strong emotional states — joy, awe, anger, amusement — gets shared because sharing emotions is a fundamental human behavior. Viral marketing is rarely about information; it's about transmitting a feeling.",
+        example: "Always' 'Like a Girl' campaign generated massive sharing not because it informed people, but because it made viewers feel indignant on behalf of young girls — and sharing the video was a way of expressing that feeling publicly.",
+        question: "What emotion do you most want a customer to feel after encountering your brand — and is that emotion the one your content actually triggers?",
+        researchNote: "Analysts who present findings with genuine curiosity and excitement about what they discovered are more persuasive than those who read slides — the emotion you bring to a debrief is contagious and directly affects whether clients act on the work."
+      },
+      {
+        name: "The Paradox of Choice",
+        category: "Customer Psychology",
+        explanation: "Barry Schwartz found that more options often reduce satisfaction and increase paralysis. When faced with too many choices, people experience decision fatigue, fear making the wrong choice, and are more likely to abandon the decision entirely. Counterintuitively, reducing your offering can increase conversion and customer satisfaction.",
+        example: "When Jam makers reduced their jam varieties from 24 to 6 at a tasting booth, purchase rates increased from 3% to 30%. The smaller selection removed the anxiety of choosing 'wrong.'",
+        question: "How many choices are you giving prospects in your pricing, products, or onboarding — and would fewer, clearer options actually convert more of them?",
+        researchNote: "Research proposals with too many methodology options stall in procurement — offering three clearly scoped packages (Lite, Standard, Comprehensive) reduces decision anxiety and speeds up sign-off significantly."
+      },
+      {
+        name: "The Flywheel Effect",
+        category: "Growth Strategy",
+        explanation: "Jim Collins described how great companies build momentum through a flywheel — a heavy, self-reinforcing cycle where each element strengthens the next. Unlike a 'breakthrough moment,' flywheels are built through consistent effort that compounds over time. In marketing, the key is identifying which cycle, if kept spinning, creates compounding returns.",
+        example: "Amazon's flywheel: lower prices attract more customers → more customers attract more third-party sellers → more sellers increase selection → better selection attracts more customers → more volume enables lower prices. Each turn of the flywheel reinforces all others.",
+        question: "What is the self-reinforcing growth loop in your business — and are you investing in spinning it consistently, or chasing disconnected one-off tactics?",
+        researchNote: "The research flywheel: published thought leadership attracts inbound clients → client work generates proprietary data → proprietary data enables better thought leadership → better content attracts higher-value clients — each revolution makes the next easier."
+      }
+    ];
+
+    let lastIndex = -1;
+
+    function getRandomIndex() {
+      const stored = sessionStorage.getItem('theoryIndex');
+      if (stored !== null) return parseInt(stored);
+      let idx;
+      do { idx = Math.floor(Math.random() * theories.length); } while (idx === lastIndex);
+      lastIndex = idx;
+      sessionStorage.setItem('theoryIndex', idx);
+      return idx;
+    }
+
+    function showNew() {
+      const currentIdx = parseInt(sessionStorage.getItem('theoryIndex') ?? '-1');
+      let idx;
+      do { idx = Math.floor(Math.random() * theories.length); } while (idx === currentIdx);
+      sessionStorage.setItem('theoryIndex', idx);
+      render(idx);
+    }
+
+    function render(idx) {
+      const t = theories[idx];
+      document.getElementById('theory-number').textContent = `Theory ${String(idx + 1).padStart(2, '0')} of ${theories.length}`;
+      document.getElementById('theory-name').textContent = t.name;
+      document.getElementById('theory-category').textContent = t.category;
+      document.getElementById('theory-explanation').textContent = t.explanation;
+      document.getElementById('theory-example').textContent = t.example;
+      document.getElementById('theory-question').textContent = t.question;
+      document.getElementById('theory-research').textContent = t.researchNote;
+      document.getElementById('theory-count').textContent = `${theories.length} theories in the library`;
+    }
+
+    render(getRandomIndex());
+  </script>
+</body>
+</html>
